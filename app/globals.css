@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --scroll-padding: 5.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--scroll-padding);
+}
+
+@layer base {
+  body {
+    @apply bg-brand-cream text-brand-slate antialiased;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /** Balanced vertical rhythm for marketing sections (avoids oversized gaps) */
+  .section-y {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  .animate-roof-form-success {
+    animation: roof-form-success 0.55s ease-out forwards;
+  }
+
+  .animate-cta-banner-bg {
+    background-size: 200% 200%;
+    animation: cta-banner-shift 12s ease infinite;
+  }
+}
+
+@keyframes roof-form-success {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes cta-banner-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
