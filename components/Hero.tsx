@@ -5,23 +5,27 @@ import { COMPANY } from "@/lib/constants";
 import { SITE } from "@/lib/site-content";
 import { SafeImage } from "@/components/SafeImage";
 
-/** Residential roof / home exterior — must read as roofing, not generic stock. */
+/** Shingle roof & home — clear roofing subject, even lighting (no harsh glass reflections). */
 const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=2400&q=85";
+  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=85";
 
 export function Hero() {
   return (
     <section className="relative min-h-[min(88dvh,52rem)] overflow-hidden pt-[4.5rem] sm:pt-20">
       <SafeImage
         src={HERO_IMAGE}
-        alt="Professional roofing work in Central Florida"
+        alt="Residential home with architectural shingle roof"
         fill
         priority
         className="object-cover"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/88 via-brand-navy/78 to-brand-navy/92" />
+      <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/90 via-brand-navy/80 to-brand-navy/94" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-sky/18 via-transparent to-transparent" />
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-brand-navy/55 via-transparent to-transparent sm:from-brand-navy/40"
+        aria-hidden
+      />
 
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-center px-4 pb-14 pt-8 sm:px-6 lg:px-8 lg:pb-20 lg:pt-12">
         <div className="max-w-3xl animate-fade-in">
@@ -43,7 +47,7 @@ export function Hero() {
             </Link>
             <a
               href={COMPANY.tel.main}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-white/28 bg-white/[0.07] px-8 py-3.5 text-base font-bold text-white backdrop-blur-sm transition hover:border-brand-gold-light hover:bg-white/12"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-white px-8 py-3.5 text-base font-bold text-brand-navy shadow-[0_8px_24px_-4px_rgba(0,0,0,0.35)] ring-2 ring-brand-navy/10 transition hover:bg-brand-cream hover:ring-brand-gold/50"
             >
               {SITE.hero.secondaryCta} · {COMPANY.phonesDisplay.main}
             </a>

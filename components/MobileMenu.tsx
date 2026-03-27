@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { aboutMegaMenu, mainNav } from "@/lib/nav";
-import { COMPANY } from "@/lib/constants";
+import { BUSINESS_HOURS, COMPANY } from "@/lib/constants";
 
 type Props = {
   open: boolean;
@@ -127,7 +127,17 @@ export function MobileMenu({ open, onClose }: Props) {
           </nav>
 
           <div className="border-t border-white/10 px-4 py-4">
-            <p className="text-[11px] text-white/45">License #{COMPANY.license}</p>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-brand-gold-light/85">{BUSINESS_HOURS.title}</p>
+            <ul className="mt-2 space-y-1 text-[12px] text-white/80">
+              {BUSINESS_HOURS.schedule.map((row) => (
+                <li key={row.days} className="flex justify-between gap-2">
+                  <span className="text-white/55">{row.days}</span>
+                  <span className="shrink-0 font-medium tabular-nums">{row.hours}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-[10px] leading-snug text-white/40">{BUSINESS_HOURS.note}</p>
+            <p className="mt-4 text-[11px] text-white/45">License #{COMPANY.license}</p>
           </div>
         </div>
       </aside>

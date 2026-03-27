@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY, MAP_EMBED_QUERY, OFFICES } from "@/lib/constants";
+import { BUSINESS_HOURS, COMPANY, MAP_EMBED_QUERY, OFFICES } from "@/lib/constants";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 const mapSrc = `https://maps.google.com/maps?q=${MAP_EMBED_QUERY}&hl=en&z=12&ie=UTF8&iwloc=&output=embed`;
@@ -64,6 +64,19 @@ export function ContactMapSection() {
           <ScrollReveal className="lg:col-span-5" delay={80}>
             <div className="flex h-full flex-col rounded-2xl border border-brand-steel/10 bg-brand-navy p-6 text-white shadow-card-hover sm:p-8">
               <p className="text-xs font-bold uppercase tracking-widest text-brand-gold-light/90">
+                {BUSINESS_HOURS.title}
+              </p>
+              <ul className="mt-3 space-y-1.5 text-sm">
+                {BUSINESS_HOURS.schedule.map((row) => (
+                  <li key={row.days} className="flex flex-wrap justify-between gap-x-3 gap-y-0.5 border-b border-white/5 pb-2 last:border-0 last:pb-0">
+                    <span className="text-white/72">{row.days}</span>
+                    <span className="font-semibold tabular-nums text-white">{row.hours}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs leading-relaxed text-white/50">{BUSINESS_HOURS.note}</p>
+
+              <p className="mt-8 text-xs font-bold uppercase tracking-widest text-brand-gold-light/90">
                 Offices & phones
               </p>
               <ul className="mt-6 space-y-6">

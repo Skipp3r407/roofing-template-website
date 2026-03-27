@@ -1,6 +1,6 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { BackToTopButton } from "@/components/BackToTopButton";
+import { FloatingAssistDock } from "@/components/FloatingAssistDock";
 import { FloatingCallButton } from "@/components/FloatingCallButton";
 import { FloatingEstimateButton } from "@/components/FloatingEstimateButton";
 import { GalleryPageFloatingBar } from "@/components/GalleryPageFloatingBar";
@@ -17,7 +17,7 @@ export function SiteShell({ children, floatingCta = "default" }: SiteShellProps)
       <Header />
       <main>{children}</main>
       <Footer />
-      <BackToTopButton />
+      <FloatingAssistDock variant={floatingCta === "gallery" ? "gallery" : "default"} />
       {floatingCta === "estimate" ? (
         <FloatingEstimateButton />
       ) : floatingCta === "gallery" ? (

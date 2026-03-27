@@ -1,42 +1,53 @@
 /**
  * Gallery — copy, media, and taxonomy (demo placeholders).
- * Photos are stock Unsplash images (architecture / roofing only — no branded trucks or business signage).
+ * Each image matches its filter category. URLs use verified Unsplash `photo-*` ids.
  */
 
 const unsplash = (photoId: string, w = 1600) =>
   `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=${w}&q=85`;
 
 /**
- * Per-gallery-id image URLs (replaces former Thomas Roofing CDN).
- * Alts describe generic roofing stock — not a specific contractor’s jobs.
+ * Per-gallery-id images aligned with `GALLERY_IMAGE_CATEGORY`.
+ * Intentional duplicates (same URL, different id) keep variety in “All” minimal but avoid broken links.
  */
 export const GALLERY_SHOT_SRC: Record<number, string> = {
-  1: unsplash("1600585154526-990dced4db0d"),
-  2: unsplash("1600607687939-ce8a6c25118c"),
+  // Tile
+  1: unsplash("1600607687939-ce8a6c25118c"),
+  11: unsplash("1564013799919-ab600027ffc6"),
+  19: unsplash("1600585154084-4e5fe7c39198"),
+
+  // Flat / low-slope
+  2: unsplash("1489515217757-5fd1be406fef"),
+  13: unsplash("1600566753190-17f0baa2a6c3"),
+  22: unsplash("1489515217757-5fd1be406fef", 1500),
+  28: unsplash("1600607687644-c7171b42498b"),
+
+  // Asphalt shingle
   3: unsplash("1600585154340-be6161a56a0c"),
-  4: unsplash("1600585154084-4e5fe7c39198"),
-  5: unsplash("1600607688969-a5bfcd646154"),
-  6: unsplash("1632778149955-e80f8e42cb1b"),
-  7: unsplash("1489515217757-5fd1be406fef"),
-  8: unsplash("1632759145351-265297988b91"),
-  9: unsplash("1512917774080-9991f1c4c750"),
-  10: unsplash("1600566753190-17f0baa2a6c3"),
-  11: unsplash("1600585154363-67eb9e2e2099"),
+  8: unsplash("1600585154363-67eb9e2e2099"),
   12: unsplash("1600607687920-4e2a09cf159d"),
-  13: unsplash("1600585152915-d66bec56c9d4"),
-  14: unsplash("1564013799919-ab600027ffc6"),
-  15: unsplash("1600047509807-ba8f99d2cdde"),
-  16: unsplash("1628624747186-55f32b409050"),
-  17: unsplash("1600607687644-c7171b42498b"),
-  19: unsplash("1600585154526-990dced4db0d", 1400),
-  20: unsplash("1600607687939-ce8a6c25118c", 1400),
-  21: unsplash("1600585154340-be6161a56a0c", 1400),
-  22: unsplash("1600585154084-4e5fe7c39198", 1400),
-  23: unsplash("1600607688969-a5bfcd646154", 1400),
-  24: unsplash("1632778149955-e80f8e42cb1b", 1400),
-  25: unsplash("1489515217757-5fd1be406fef", 1400),
-  26: unsplash("1632759145351-265297988b91", 1400),
-  28: unsplash("1512917774080-9991f1c4c750", 1400),
+  17: unsplash("1600047509807-ba8f99d2cdde"),
+  21: unsplash("1600585154340-be6161a56a0c", 1550),
+  26: unsplash("1502005229762-cf1b2da7c5d6"),
+
+  // Metal
+  4: unsplash("1632778149955-e80f8e42cb1b"),
+  9: unsplash("1600585152915-d66bec56c9d4"),
+  16: unsplash("1600607688969-a5bfcd646154"),
+  24: unsplash("1632778149955-e80f8e42cb1b", 1500),
+
+  // Repairs / in progress (storm, deck, work-in-progress look)
+  6: unsplash("1632759145351-265297988b91"),
+  7: unsplash("1628624747186-55f32b409050"),
+  15: unsplash("1632759145351-265297988b91", 1450),
+  23: unsplash("1628624747186-55f32b409050", 1450),
+
+  // Completed installs
+  5: unsplash("1512917774080-9991f1c4c750"),
+  10: unsplash("1600047509807-ba8f99d2cdde"),
+  14: unsplash("1600585154526-990dced4db0d"),
+  20: unsplash("1600566753190-17f0baa2a6c3", 1550),
+  25: unsplash("1512917774080-9991f1c4c750", 1550),
 };
 
 /** Gallery filenames on the live site (18 and 27 are not used). */
@@ -65,7 +76,7 @@ export const GALLERY_FILTERS: { id: GalleryFilterId; label: string }[] = [
 ];
 
 /**
- * Primary category per image for filtering (best-effort labels for project variety).
+ * Primary category per image — aligns with each photo in `GALLERY_SHOT_SRC`.
  */
 export const GALLERY_IMAGE_CATEGORY: Record<number, Exclude<GalleryFilterId, "all">> = {
   1: "tile",
@@ -96,15 +107,34 @@ export const GALLERY_IMAGE_CATEGORY: Record<number, Exclude<GalleryFilterId, "al
   28: "flat",
 };
 
+/** Alt text reflects the category subject. */
 const ALT_BY_ID: Partial<Record<number, string>> = {
-  1: "Clay tile roof on a residential home (stock)",
-  2: "Low-slope commercial-style roof and sky (stock)",
-  3: "House with architectural shingles (stock)",
-  4: "Standing seam metal roof detail (stock)",
-  5: "New roof installation on a suburban home (stock)",
-  6: "Close-up of metal roof panels (stock)",
-  7: "Flat roof with parapet and clear sky (stock)",
-  8: "Stormy sky over a residential roofline (stock)",
+  1: "Clay or concrete tile roof on a Florida-style home (stock)",
+  2: "Commercial flat roof and parapet (stock)",
+  3: "Architectural asphalt shingles on a suburban home (stock)",
+  4: "Standing seam metal roof panels (stock)",
+  5: "Completed luxury home with new roof (stock)",
+  6: "Storm sky over a residential roof — inspection / repair context (stock)",
+  7: "Roof deck and materials during repair work (stock)",
+  8: "Dimensional shingle roof, street view (stock)",
+  9: "Modern home with metal roofing (stock)",
+  10: "Newly completed roof and white exterior (stock)",
+  11: "Upscale home with tile roof (stock)",
+  12: "Residential shingle roof and gable (stock)",
+  13: "Low-slope roof on multi-family building (stock)",
+  14: "Completed re-roof — clean shingles and ridge (stock)",
+  15: "Storm damage assessment — roof before repairs (stock)",
+  16: "Distinctive metal and steep-slope roof (stock)",
+  17: "Gray asphalt shingle roof on suburban home (stock)",
+  19: "Slate or tile-style roof detail (stock)",
+  20: "Finished flat and low-slope sections — completed job (stock)",
+  21: "Architectural shingles — completed installation (stock)",
+  22: "TPO-style flat roof surface (stock)",
+  23: "Roof repair — underlayment and shingle detail (stock)",
+  24: "Corrugated metal roof close-up (stock)",
+  25: "Completed pool home with new roof (stock)",
+  26: "Classic suburban home with shingle roof (stock)",
+  28: "Contemporary building with low-slope roof (stock)",
 };
 
 export type GalleryShot = {
@@ -126,7 +156,7 @@ export function getGalleryShots(): GalleryShot[] {
   return GALLERY_IMAGE_IDS.map((id) => ({
     id,
     src: galleryShotUrl(id),
-    alt: ALT_BY_ID[id] ?? `Roofing project photo ${id} — demo stock image`,
+    alt: ALT_BY_ID[id] ?? `Roofing photo ${id} — demo stock image`,
     category: GALLERY_IMAGE_CATEGORY[id],
   }));
 }

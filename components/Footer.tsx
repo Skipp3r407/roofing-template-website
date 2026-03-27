@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY, OFFICES } from "@/lib/constants";
+import { BUSINESS_HOURS, COMPANY, OFFICES } from "@/lib/constants";
 
 const serviceLinks = [
   { label: "Residential", href: "/residential" },
@@ -37,6 +37,18 @@ export function Footer() {
               <a href={`mailto:${COMPANY.email}`} className="w-fit font-medium text-white/90 hover:text-brand-gold-light">
                 {COMPANY.email}
               </a>
+            </div>
+            <div className="mt-8">
+              <p className="text-xs font-bold uppercase tracking-widest text-brand-gold-light/90">{BUSINESS_HOURS.title}</p>
+              <ul className="mt-3 space-y-1.5 text-sm text-white/80">
+                {BUSINESS_HOURS.schedule.map((row) => (
+                  <li key={row.days} className="flex flex-wrap justify-between gap-x-4 gap-y-0.5">
+                    <span className="text-white/70">{row.days}</span>
+                    <span className="font-medium tabular-nums text-white/90">{row.hours}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs leading-relaxed text-white/50">{BUSINESS_HOURS.note}</p>
             </div>
           </div>
 

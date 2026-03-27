@@ -24,6 +24,17 @@ export const COMPANY = {
   },
 } as const;
 
+/** Main office phone schedule (demo — replace for production). */
+export const BUSINESS_HOURS = {
+  title: "Office hours",
+  schedule: [
+    { days: "Monday – Friday", hours: "8:00 AM – 5:00 PM" },
+    { days: "Saturday", hours: "9:00 AM – 1:00 PM" },
+    { days: "Sunday", hours: "Closed" },
+  ],
+  note: "Emergency storm response may be available outside these hours—call and ask.",
+} as const;
+
 export const MAP_EMBED_QUERY = "Demo+City+FL+32801";
 
 export const OFFICES = [
