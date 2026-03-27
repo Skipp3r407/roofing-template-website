@@ -101,13 +101,27 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs leading-relaxed text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
-          </p>
-          <p className="max-w-xl text-right sm:text-left">
-            Roofing in Orange, Seminole, Lake, Volusia, Brevard, Osceola & Polk Counties · Central
-            Florida
+        <div className="mt-14 border-t border-white/10 pt-8">
+          <div className="flex flex-col gap-4 text-xs leading-relaxed text-white/50 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
+            </p>
+            <p className="max-w-xl text-right sm:text-left">
+              Roofing in Orange, Seminole, Lake, Volusia, Brevard, Osceola & Polk Counties · Central
+              Florida
+            </p>
+          </div>
+          <p className="mt-6 text-center">
+            <a
+              href="https://elevatedigitalstudios.net/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm text-sky-300/85 transition hover:text-brand-gold-light"
+            >
+              Website Design by Elevate Digital Studio
+              <span aria-hidden>↗</span>
+              <span className="sr-only">(opens in new tab)</span>
+            </a>
           </p>
         </div>
       </div>
